@@ -1,0 +1,24 @@
+CREATE DATABASE IF NOT EXISTS ai_career_mentor CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+USE ai_career_mentor;
+
+CREATE TABLE IF NOT EXISTS users (
+  id BIGINT PRIMARY KEY AUTO_INCREMENT,
+  full_name VARCHAR(150) NOT NULL,
+  email VARCHAR(190) NOT NULL UNIQUE,
+  password_hash VARCHAR(255) NOT NULL,
+  role VARCHAR(30) NOT NULL DEFAULT 'STUDENT',
+  phone_number VARCHAR(30),
+  college_name VARCHAR(150),
+  degree VARCHAR(100),
+  branch VARCHAR(100),
+  graduation_year INT,
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+) ENGINE=InnoDB;
+
+CREATE TABLE IF NOT EXISTS job_roles (
+  id BIGINT PRIMARY KEY AUTO_INCREMENT,
+  name VARCHAR(150) NOT NULL,
+  description VARCHAR(2000),
+  active BOOLEAN NOT NULL DEFAULT TRUE,
+  UNIQUE KEY uk_job_role_name (name)
+) ENGINE=InnoDB;
