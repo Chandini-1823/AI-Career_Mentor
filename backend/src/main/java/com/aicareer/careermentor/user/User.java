@@ -1,5 +1,6 @@
 package com.aicareer.careermentor.user;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import jakarta.persistence.*;
 import java.time.Instant;
 
@@ -8,16 +9,22 @@ import java.time.Instant;
 public class User {
     @Id @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
-    @Column(nullable=false)
+    @Column(length=150, nullable=false)
     private String fullName;
-    @Column(nullable=false, unique=true)
+    @Column(length=190, nullable=false, unique=true)
     private String email;
+    @JsonIgnore
     @Column(nullable=false)
     private String passwordHash;
+    @Column(length=30, nullable=false)
     private String role = "STUDENT";
+    @Column(length=30)
     private String phoneNumber;
+    @Column(length=150)
     private String collegeName;
+    @Column(length=100)
     private String degree;
+    @Column(length=100)
     private String branch;
     private Integer graduationYear;
     private Instant createdAt = Instant.now();

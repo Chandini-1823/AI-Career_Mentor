@@ -7,7 +7,7 @@ import jakarta.persistence.*;
 public class JobRole {
     @Id @GeneratedValue(strategy=GenerationType.IDENTITY)
     private Long id;
-    @Column(nullable=false, unique=true)
+    @Column(length=150, nullable=false, unique=true)
     private String name;
     @Column(length=2000)
     private String description;

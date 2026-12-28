@@ -25,3 +25,5 @@ app:
   parser-url: ${RESUME_PARSER_URL:http://127.0.0.1:8000}
   gemini-api-key: ${GEMINI_API_KEY:}
   gemini-model: ${GEMINI_MODEL:gemini-2.0-flash}
+  initial-admin-email: ${INITIAL_ADMIN_EMAIL:}
+  initial-admin-password: ${INITIAL_ADMIN_PASSWORD:}
